@@ -461,7 +461,7 @@
       <div class="source-label">Music Source</div>
       <div class="source-pills">
         <button class="source-btn active" id="src-yt" onclick="setPreferredSource('yt')">
-          <span>YouTube Music</span>
+          <span>Spotifi</span>
           <span class="badge">Primary</span>
         </button>
         <button class="source-btn" id="src-audius" onclick="setPreferredSource('audius')">
@@ -478,7 +478,7 @@
       <form class="search-box" onsubmit="handleSearch(event)">
         <input type="text" id="search-input" placeholder="Search songs, artists, or vibes..." />
       </form>
-      <div class="status-pill" id="api-status">Connecting to YouTube Music...</div>
+      <div class="status-pill" id="api-status">Connecting to Spotifi...</div>
     </div>
 
     <div class="content">
@@ -492,7 +492,7 @@
         <button class="genre-btn" onclick="selectGenre('R&B', this)">R&amp;B</button>
       </div>
 
-      <h2 class="section-title" id="section-title">Trending on YouTube Music</h2>
+      <h2 class="section-title" id="section-title">Trending on Spotifi</h2>
       <div class="track-grid" id="track-grid"></div>
     </div>
   </main>
@@ -671,10 +671,10 @@
           try {
             statusEl.textContent = "Fetching via Cloudflare Edge...";
             tracks = await fetchYTFromBase(CF_WORKER_URL, query, genre);
-            statusEl.textContent = "Source: YouTube Music (Cloudflare)";
+            statusEl.textContent = "Source: Spotifi (Cloudflare)";
             titleEl.textContent = query
-              ? 'Results for "' + query + '" on YouTube Music'
-              : (genre === "All" ? "Trending" : genre) + " on YouTube Music";
+              ? 'Results for "' + query + '" on Spotifi'
+              : (genre === "All" ? "Trending" : genre) + " on Spotifi";
             renderTracks(tracks);
             return;
           } catch (cfErr) {
@@ -684,17 +684,17 @@
 
         // Attempt 2: Direct Render Backend
         try {
-          statusEl.textContent = "Waking Render YouTube API (up to 90s)...";
+          statusEl.textContent = "Waking Render Spotifi API (up to 90s)...";
           tracks = await fetchYTFromBase(RENDER_API_URL, query, genre);
-          statusEl.textContent = "Source: YouTube Music (Render)";
+          statusEl.textContent = "Source: Spotifi (Render)";
           titleEl.textContent = query
-            ? 'Results for "' + query + '" on YouTube Music'
-            : (genre === "All" ? "Trending" : genre) + " on YouTube Music";
+            ? 'Results for "' + query + '" on Spotifi'
+            : (genre === "All" ? "Trending" : genre) + " on Spotifi";
           renderTracks(tracks);
           return;
         } catch (renderErr) {
           console.warn("Render API unavailable, falling back to Audius:", renderErr);
-          statusEl.textContent = "YT API unavailable - switched to Audius";
+          statusEl.textContent = "Spotifi API unavailable - switched to Audius";
         }
       }
 
