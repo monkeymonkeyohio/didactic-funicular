@@ -7,3 +7,4 @@ This is an educational demo application and is **not affiliated with, endorsed b
 
 ## TS NOT A PHISHING SCAM
 idk why google chrome keeps calling my clone whatever phishing scam. Theres not even a login -_-. Google please fix your cooked bot detections. >:(
+<img width="1535" height="773" alt="image" src="https://github.com/user-attachments/assets/a4e4a105-9ca3-4ec0-822c-a97f13926e49" /> Like wheres the sign in vro
